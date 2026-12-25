@@ -1,41 +1,42 @@
 * { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, "PingFang TC", sans-serif; background: #f4f1e8; color: #223; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; font-family: system-ui, "PingFang TC", "Noto Sans TC", sans-serif; background: #FFFBF1; color: #3A2E2A; -webkit-tap-highlight-color: transparent; }
 button { font: inherit; cursor: pointer; }
-.btn { border: 0; border-radius: 12px; padding: 12px 22px; font-size: 1.1rem; font-weight: 700; background: #3a8f3a; color: #fff; }
-.btn.alt { background: #8a3fa0; }
-.btn:disabled { opacity: .4; }
+.btn { border: 3px solid #3A2E2A; border-radius: 14px; padding: 11px 22px; font-size: 1.08rem; font-weight: 800; background: #3E7F79; color: #FFFBF1; box-shadow: 0 4px 0 rgba(58,46,42,.2); transition: transform .1s ease; }
+.btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 rgba(58,46,42,.2); }
+.btn.alt { background: #F08A3C; color: #3A2E2A; }
+.btn:disabled { opacity: .45; cursor: default; }
 .hidden { display: none !important; }
 .center { text-align: center; }
 
-/* 數字卡：2×2 四色格，跟實體卡一樣 */
+/* 數字卡：2×2 四色格（影片色票＋深咖啡墨線） */
 .board { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-.ncard { container-type: inline-size; aspect-ratio: 1; display: grid; grid-template-columns: 1fr 1fr; border: 3px solid transparent; border-radius: 10px; overflow: hidden; padding: 0; }
-.ncard span { display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: clamp(.7rem, 2.6vmin, 1.4rem); font-size: 28cqi; letter-spacing: -.03em; }
+.ncard { container-type: inline-size; aspect-ratio: 1; display: grid; grid-template-columns: 1fr 1fr; border: 3px solid #3A2E2A; border-radius: 12px; overflow: hidden; padding: 0; background: #FFFBF1; box-shadow: 0 3px 0 rgba(58,46,42,.18); }
+.ncard span { display: flex; align-items: center; justify-content: center; color: #FFFBF1; font-weight: 900; font-size: clamp(.7rem, 2.6vmin, 1.4rem); font-size: 28cqi; letter-spacing: -.03em; text-shadow: 0 1px 0 rgba(58,46,42,.35); }
 /* 字級跟著卡片寬度走（cqi = 卡片寬的 1%）：28cqi 讓「100」剛好塞得進半張卡，手機上也不會縮成小字 */
-.ncard span:nth-child(1) { background: #3d9a4a; }
-.ncard span:nth-child(2) { background: #e0a526; }
-.ncard span:nth-child(3) { background: #2c5c9c; }
-.ncard span:nth-child(4) { background: #c2357a; }
+.ncard span:nth-child(1) { background: #3E7F79; }
+.ncard span:nth-child(2) { background: #E0922E; }
+.ncard span:nth-child(3) { background: #4F86C6; }
+.ncard span:nth-child(4) { background: #D94B38; }
 .ncard:disabled { cursor: default; }
-.ncard.picked { border-color: #222; transform: scale(.94); }
+.ncard.picked { border-color: #3A2E2A; transform: scale(.94); box-shadow: 0 0 0 3px #F2C14E; }
 .ncard.wrong { opacity: .35; }
-.ncard.right { border-color: #ffd400; box-shadow: 0 0 0 4px #ffd400; }
+.ncard.right { border-color: #3A2E2A; box-shadow: 0 0 0 5px #F2C14E; }
 
 /* 乘數卡 */
-.mcard { display: inline-flex; align-items: center; justify-content: center; background: #3a8f3a; color: #fff; font-weight: 900; border-radius: 14px; aspect-ratio: 1; }
+.mcard { display: inline-flex; align-items: center; justify-content: center; background: #4E9C95; color: #FFFBF1; font-weight: 900; border: 4px solid #3A2E2A; border-radius: 16px; aspect-ratio: 1; box-shadow: 0 5px 0 rgba(58,46,42,.2); }
 .croc svg { width: 100%; height: 100%; }
-.timer { font-variant-numeric: tabular-nums; font-weight: 800; }
+.timer { font-variant-numeric: tabular-nums; font-weight: 800; color: #3A2E2A; }
 
 /* 大字盤面：3×3、一張一個數字，給長者或年紀小的孩子 */
 .board.big { grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .board.big .ncard { grid-template-columns: 1fr; border-width: 4px; border-radius: 16px; }
 .board.big .ncard span { font-size: clamp(2rem, 9vmin, 5.5rem); font-size: 48cqi; }
-.board.big .ncard:nth-child(4n+2) span { background: #e0a526; }
-.board.big .ncard:nth-child(4n+3) span { background: #2c5c9c; }
-.board.big .ncard:nth-child(4n+4) span { background: #c2357a; }
+.board.big .ncard:nth-child(4n+2) span { background: #E0922E; }
+.board.big .ncard:nth-child(4n+3) span { background: #4F86C6; }
+.board.big .ncard:nth-child(4n+4) span { background: #D94B38; }
 
-/* 難度設定表單 */
-.settings { display: flex; flex-direction: column; gap: 10px; align-items: center; background: #fff; padding: 14px; border-radius: 14px; }
+/* 難度設定表單（紙感面板） */
+.settings { display: flex; flex-direction: column; gap: 10px; align-items: center; background: #FFFDF8; padding: 14px 18px; border: 3px solid #3A2E2A; border-radius: 18px; box-shadow: 0 5px 0 rgba(58,46,42,.15); }
 .settings .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center; }
-.settings select { font-size: 1rem; padding: 8px; border-radius: 10px; }
+.settings select { font-size: 1rem; padding: 7px 10px; border-radius: 10px; border: 2px solid #3A2E2A; background: #FFFBF1; color: #3A2E2A; font-weight: 700; }
 .settings .btn { padding: 8px 16px; font-size: 1rem; }
